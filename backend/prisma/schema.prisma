@@ -1,0 +1,125 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+// -----------------------------------------
+// Permission Management & Users
+// -----------------------------------------
+
+model User {
+  id           String       @id @default(uuid())
+  username     String       @unique
+  password     String
+  name         String?
+  departmentId String?
+  department   Department?  @relation(fields: [departmentId], references: [id])
+  roles        Role[]       @relation("UserRoles")
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+}
+
+model Role {
+  id          String       @id @default(uuid())
+  name        String       @unique
+  description String?
+  users       User[]       @relation("UserRoles")
+  permissions Permission[] @relation("RolePermissions")
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model Permission {
+  id          String   @id @default(uuid())
+  code        String   @unique // e.g., "PAGE:VIEW", "DATA:EDIT"
+  name        String
+  description String?
+  roles       Role[]   @relation("RolePermissions")
+  createdAt   DateTime @default(now())
+}
+
+model Department {
+  id       String       @id @default(uuid())
+  name     String
+  parentId String?
+  parent   Department?  @relation("DepartmentHierarchy", fields: [parentId], references: [id])
+  children Department[] @relation("DepartmentHierarchy")
+  users    User[]
+}
+
+// -----------------------------------------
+// Configuration Management
+// -----------------------------------------
+
+model PageConfig {
+  id        String   @id @default(uuid())
+  name      String
+  type      String   // "FORM", "DASHBOARD"
+  schema    String   // Store serialized JSON string of the layout/components
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// -----------------------------------------
+// Data Management
+// -----------------------------------------
+
+model DataDictionary {
+  id          String   @id @default(uuid())
+  code        String   @unique
+  name        String
+  items       String   // JSON string of [{label: "...", value: "..."}]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// -----------------------------------------
+// Process Management
+// -----------------------------------------
+
+model DataSource {
+  id        String   @id @default(uuid())
+  name      String
+  type      String   // "API" or "DATABASE"
+  config    String   // JSON config: { url, method, headers } or { dbHost, user, pass }
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+
+model ProcessFlow {
+  id        String   @id @default(uuid())
+  name      String
+  nodes     String   // Serialized JSON of Flow nodes
+  edges     String   // Serialized JSON of Flow edges
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// -----------------------------------------
+// Scheduled Tasks Management
+// -----------------------------------------
+
+model ScheduledTask {
+  id         String     @id @default(uuid())
+  name       String
+  cron       String
+  scriptCode String     // Simple JS to execute or command code
+  isActive   Boolean    @default(false)
+  logs       TaskLog[]
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+}
+
+model TaskLog {
+  id        String        @id @default(uuid())
+  taskId    String
+  task      ScheduledTask @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  status    String        // "SUCCESS", "ERROR"
+  output    String?
+  executedAt DateTime     @default(now())
+}

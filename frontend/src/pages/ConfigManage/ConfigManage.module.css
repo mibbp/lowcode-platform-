@@ -1,0 +1,253 @@
+.layout {
+  display: flex;
+  height: calc(100vh - 120px);
+  gap: 16px;
+  background-color: transparent;
+}
+
+.materials {
+  width: 250px;
+  min-width: 250px;
+  flex-shrink: 0;
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.materials h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 16px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 8px;
+}
+
+.paletteGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.paletteItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background-color: rgba(59, 130, 246, 0.05);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  border-radius: 6px;
+  cursor: grab;
+  user-select: none;
+  font-size: 14px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.paletteItem:active {
+  cursor: grabbing;
+}
+
+.paletteItem.dragging {
+  opacity: 0.5;
+}
+
+.workspace {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.workspaceHeader {
+  height: 48px;
+  border-bottom: 1px solid var(--border-color);
+  background: rgba(0, 0, 0, 0.02);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+}
+
+.headerControls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pageSelect {
+  padding: 6px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 14px;
+  min-width: 200px;
+  outline: none;
+}
+
+.saveBtn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.saveBtn:hover {
+  background-color: var(--primary-hover);
+}
+
+.canvasContainer {
+  flex: 1;
+  padding: 16px;
+  overflow: auto;
+  background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.canvas {
+  width: 100%;
+  min-height: 800px;
+  background-color: transparent;
+  position: relative;
+  transition: background-color 0.2s;
+}
+
+.canvasDropZone {
+  background-color: rgba(59, 130, 246, 0.03);
+}
+
+.canvasItem {
+  position: absolute;
+  cursor: move;
+  padding: 8px;
+  border: 1px dashed transparent;
+  border-radius: 4px;
+  background-color: rgba(255,255,255,0.05); /* very light tint for dark mode */
+}
+
+.canvasItem.selected {
+  border: 1px dashed var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.canvasItem.dragging {
+  opacity: 0.5;
+}
+
+.canvasItem input {
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  pointer-events: none;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+.canvasItem button {
+  padding: 8px 16px;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.mockTable {
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  overflow: hidden;
+  width: 300px;
+  pointer-events: none;
+}
+.mockTh {
+  background-color: rgba(0,0,0,0.05);
+  padding: 8px;
+  font-weight: bold;
+  border-bottom: 1px solid var(--border-color);
+}
+.mockTd {
+  padding: 32px 8px;
+  color: gray;
+  text-align: center;
+}
+
+.propertiesPanel {
+  width: 250px;
+  min-width: 250px;
+  flex-shrink: 0;
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.propertiesPanel h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 16px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 8px;
+}
+
+.emptyText {
+  color: gray;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.propGroup {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.propGroup label {
+  font-size: 12px;
+  font-weight: bold;
+  opacity: 0.7;
+}
+
+.propGroup input {
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background-color: transparent;
+  color: inherit;
+}
+
+.dragOverlayPlaceholder {
+  padding: 12px;
+  background-color: var(--primary-color);
+  color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.toastMessage {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #10b981;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  animation: slideUp 0.3s ease-out;
+  z-index: 9999;
+}
+
+@keyframes slideUp {
+  from { transform: translate(-50%, 20px); opacity: 0; }
+  to { transform: translate(-50%, 0); opacity: 1; }
+}
